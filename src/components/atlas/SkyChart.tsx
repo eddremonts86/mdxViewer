@@ -252,7 +252,7 @@ export function SkyChart({ objects, activePath, onHover, onSelect, className }: 
                     }
                     initialViewState={given}
                     controller={{ inertia: 320, doubleClickZoom: false }}
-                    onViewStateChange={({ viewState }) => onMoved(viewState as OrbitViewState)}
+                    onViewStateChange={({ viewState }) => onMoved(viewState)}
                     layers={layers}
                     // Radius is in pixels, so a faint point still needs a
                     // reachable target; picking is on the GPU either way.

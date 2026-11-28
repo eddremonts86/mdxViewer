@@ -132,7 +132,9 @@ function renderPlaceholderSvg(sourceFilename: string, sourceBasePath: string): s
  */
 export const getPreview = async (req: Request, res: Response) => {
     try {
-        const { filename } = req.params;
+        // Express types a route param as string | string[]; a preview name is exactly one string.
+        const raw = req.params.filename;
+        const filename = typeof raw === "string" ? raw : undefined;
 
         if (!filename) {
             return res.status(HTTP_STATUS.BAD_REQUEST).json({
